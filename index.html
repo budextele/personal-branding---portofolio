@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wahyu Budi Utomo - IT Support & System Integrator</title>
+    <meta name="description" content="Personal portfolio of Wahyu Budi Utomo - IT Support & System Integrator">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3b82f6;
+            --secondary-color: #60a5fa;
+            --accent-color: #2563eb;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --bg-primary: #1f2937;
+            --bg-secondary: #111827;
+            --border-color: #374151;
+        }
+
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background-color: var(--bg-primary) !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .lang-toggle {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .hero-photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-headline {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-motto {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-primary-custom {
+            background: white;
+            color: var(--primary-color);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .section {
+            padding: 6rem 0;
+            background-color: var(--bg-primary);
+        }
+
+        .section-alt {
+            background-color: var(--bg-secondary);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary-color), var(--accent-color));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 3px solid var(--bg-primary);
+        }
+
+        .skill-box {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: 15px;
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .skill-box:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        .social-link.youtube:hover {
+            background-color: #FF0000;
+            border-color: #FF0000;
+        }
+
+        .social-link.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            border-color: #bc1888;
+        }
+
+        .social-link.tiktok:hover {
+            background-color: #000000;
+            border-color: #000000;
+        }
+
+        .social-link.facebook:hover {
+            background-color: #1877F2;
+            border-color: #1877F2;
+        }
+
+        .cert-card, .project-card {
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .cert-card img, .project-card img {
+            transition: transform 0.3s ease;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .cert-card:hover img, .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-control, .form-control:focus {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        footer {
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .modal-content {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-close {
+            filter: var(--bs-btn-close-white-filter);
+        }
+
+        @media (max-width: 768px) {
+            .hero-headline {
+                font-size: 2rem;
+            }
+            .hero-motto {
+                font-size: 1.2rem;
+            }
+            .hero-photo {
+                width: 200px;
+                height: 200px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">WBU</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home" data-en="Home" data-id="Beranda">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-en="About" data-id="Tentang">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills" data-en="Skills" data-id="Keahlian">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certifications" data-en="Certifications" data-id="Sertifikat">Certifications</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects" data-en="Projects" data-id="Proyek">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-en="Contact" data-id="Kontak">Contact</a></li>
+                    <li class="nav-item ms-2">
+                        <button class="lang-toggle" id="langToggle">EN</button>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="bi bi-moon-fill"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start hero-content">
+                    <h1 class="hero-headline" data-en="Whoa I'm:" data-id="Halo Saya:">Whoa I'm:</h1>
+                    <h2 class="hero-motto mb-3">IT Support & System Integrator</h2>
+                    <p class="hero-motto" data-en="Driven by Innovation, Grounded in Execution." data-id="Didorong oleh Inovasi, Dilandasi Eksekusi.">Driven by Innovation, Grounded in Execution.</p>
+                    <button class="btn btn-primary-custom" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})" data-en="Explore My Portfolio" data-id="Jelajahi Portfolio Saya">Explore My Portfolio</button>
+                </div>
+                <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                    <img src="https://via.placeholder.com/280" alt="Wahyu Budi Utomo" class="hero-photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title" data-en="About Me" data-id="Tentang Saya">About Me</h2>
+            <div class="row">
+                <div class="col-lg-12 mb-5">
+                    <p class="lead text-center" style="color: var(--text-secondary);" data-en="Hi, I'm Wahyu Budi Utomo, an IT professional with nearly 5 years of experience in system integration, IT support, and infrastructure management. I specialize in delivering robust technical solutions and ensuring seamless operations across diverse environments." data-id="Halo, saya Wahyu Budi Utomo, seorang profesional IT dengan pengalaman hampir 5 tahun di bidang integrasi sistem, dukungan IT, dan manajemen infrastruktur. Saya mengkhususkan diri dalam memberikan solusi teknis yang kuat dan memastikan operasi yang lancar di berbagai lingkungan.">
+                        Hi, I'm Wahyu Budi Utomo, an IT professional with nearly 5 years of experience in system integration, IT support, and infrastructure management. I specialize in delivering robust technical solutions and ensuring seamless operations across diverse environments.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h3 class="mb-4" data-en="Work Experience" data-id="Pengalaman Kerja">Work Experience</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="card p-3">
+                                <h5 class="mb-2">IT Support Specialist</h5>
+                                <p class="text-muted mb-2">Company Name | 2022 - Present</p>
+                                <p class="mb-0" style="color: var(--text-secondary);" data-en="Managing IT infrastructure, troubleshooting technical issues, and implementing system improvements." data-id="Mengelola infrastruktur IT, mengatasi masalah teknis, dan menerapkan perbaikan sistem.">Managing IT infrastructure, troubleshooting technical issues, and implementing system improvements.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="card p-3">
+                                <h5 class="mb-2">System Integrator</h5>
+                                <p class="text-muted mb-2">Tech Solutions Inc | 2020 - 2022</p>
+                                <p class="mb-0" style="color: var(--text-secondary);" data-en="Integrated various systems and applications to streamline business processes." data-id="Mengintegrasikan berbagai sistem dan aplikasi untuk menyederhanakan proses bisnis.">Integrated various systems and applications to streamline business processes.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="card p-3">
+                                <h5 class="mb-2">Junior IT Support</h5>
+                                <p class="text-muted mb-2">Digital Services Ltd | 2019 - 2020</p>
+                                <p class="mb-0" style="color: var(--text-secondary);" data-en="Provided technical support and maintained computer systems and networks." data-id="Memberikan dukungan teknis dan memelihara sistem komputer dan jaringan.">Provided technical support and maintained computer systems and networks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <h3 class="mb-4" data-en="Education" data-id="Pendidikan">Education</h3>
+                    <div class="card p-4">
+                        <h5 class="mb-2" data-en="Bachelor's in Informatics Engineering" data-id="Sarjana Teknik Informatika">Bachelor's in Informatics Engineering</h5>
+                        <p class="text-muted mb-2">Universitas Indraprasta PGRI (UNINDRA)</p>
+                        <p class="mb-2"><strong>GPA: 3.68</strong></p>
+                        <p class="mb-0" style="color: var(--text-secondary);" data-en="Focused on software development, system architecture, and database management." data-id="Fokus pada pengembangan perangkat lunak, arsitektur sistem, dan manajemen basis data.">Focused on software development, system architecture, and database management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title" data-en="Technical Skills" data-id="Keahlian Teknis">Technical Skills</h2>
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-code-slash skill-icon"></i>
+                        <h5>Python</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-cup-hot-fill skill-icon"></i>
+                        <h5>Java</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-file-code skill-icon"></i>
+                        <h5>C++</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-database-fill skill-icon"></i>
+                        <h5>SQL</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-filetype-html skill-icon"></i>
+                        <h5>HTML</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-filetype-css skill-icon"></i>
+                        <h5>CSS</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-filetype-js skill-icon"></i>
+                        <h5>JavaScript</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-diagram-3-fill skill-icon"></i>
+                        <h5 data-en="System Integration" data-id="Integrasi Sistem">System Integration</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-tools skill-icon"></i>
+                        <h5>Troubleshooting</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-hdd-network-fill skill-icon"></i>
+                        <h5 data-en="Network Admin" data-id="Admin Jaringan">Network Admin</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-server skill-icon"></i>
+                        <h5 data-en="Server Management" data-id="Manajemen Server">Server Management</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-box">
+                        <i class="bi bi-git skill-icon"></i>
+                        <h5>Git & GitHub</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="social" class="section">
+        <div class="container">
+            <h2 class="section-title" data-en="Connect With Me" data-id="Terhubung Dengan Saya">Connect With Me</h2>
+            <div class="row justify-content-center">
+                <div class="col-auto">
+                    <a href="https://www.youtube.com/channel/UCfzLg39IRhev4lKPYJW4aJQ" target="_blank" class="social-link youtube me-3 mb-3">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                    <a href="https://www.instagram.com/wahyubudi902/" target="_blank" class="social-link instagram me-3 mb-3">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@warung_otodidak" target="_blank" class="social-link tiktok me-3 mb-3">
+                        <i class="bi bi-tiktok"></i>
+                    </a>
+                    <a href="https://www.facebook.com/budextele/" target="_blank" class="social-link facebook me-3 mb-3">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title" data-en="Certifications" data-id="Sertifikasi">Certifications</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card cert-card" data-bs-toggle="modal" data-bs-target="#certModal1">
+                        <img src="https://via.placeholder.com/400x200/2563eb/ffffff?text=AWS+Certified" class="card-img-top" alt="Certification 1">
+                        <div class="card-body">
+                            <h5 class="card-title">AWS Solutions Architect</h5>
+                            <p class="card-text text-muted">Amazon Web Services</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card cert-card" data-bs-toggle="modal" data-bs-target="#certModal2">
+                        <img src="https://via.placeholder.com/400x200/059669/ffffff?text=CompTIA+A%2B" class="card-img-top" alt="Certification 2">
+                        <div class="card-body">
+                            <h5 class="card-title">CompTIA A+</h5>
+                            <p class="card-text text-muted">CompTIA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card cert-card" data-bs-toggle="modal" data-bs-target="#certModal3">
+                        <img src="https://via.placeholder.com/400x200/dc2626/ffffff?text=Network%2B" class="card-img-top" alt="Certification 3">
+                        <div class="card-body">
+                            <h5 class="card-title">CompTIA Network+</h5>
+                            <p class="card-text text-muted">CompTIA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card cert-card" data-bs-toggle="modal" data-bs-target="#certModal4">
+                        <img src="https://via.placeholder.com/400x200/7c3aed/ffffff?text=Microsoft+Azure" class="card-img-top" alt="Certification 4">
+                        <div class="card-body">
+                            <h5 class="card-title">Microsoft Azure Fundamentals</h5>
+                            <p class="card-text text-muted">Microsoft</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card cert-card" data-bs-toggle="modal" data-bs-target="#certModal5">
+                        <img src="https://via.placeholder.com/400x200/ea580c/ffffff?text=CCNA" class="card-img-top" alt="Certification 5">
+                        <div class="card-body">
+                            <h5 class="card-title">CCNA Certification</h5>
+                            <p class="card-text text-muted">Cisco</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card cert-card" data-bs-toggle="modal" data-bs-target="#certModal6">
+                        <img src="https://via.placeholder.com/400x200/0891b2/ffffff?text=Linux+Professional" class="card-img-top" alt="Certification 6">
+                        <div class="card-body">
+                            <h5 class="card-title">Linux Professional Institute</h5>
+                            <p class="card-text text-muted">LPI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title" data-en="Digital Projects" data-id="Proyek Digital">Digital Projects</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" onclick="window.open('#', '_blank')">
+                        <img src="https://via.placeholder.com/400x200/2563eb/ffffff?text=E-Commerce+Platform" class="card-img-top" alt="Project 1">
+                        <div class="card-body">
+                            <h5 class="card-title" data-en="E-Commerce Platform" data-id="Platform E-Commerce">E-Commerce Platform</h5>
+                            <p class="card-text" style="color: var(--text-secondary);" data-en="Full-stack online shopping platform with payment integration" data-id="Platform belanja online lengkap dengan integrasi pembayaran">Full-stack online shopping platform with payment integration</p>
+                            <span class="badge bg-primary">React</span>
+                            <span class="badge bg-success">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" onclick="window.open('#', '_blank')">
+                        <img src="https://via.placeholder.com/400x200/059669/ffffff?text=Inventory+System" class="card-img-top" alt="Project 2">
+                        <div class="card-body">
+                            <h5 class="card-title" data-en="Inventory Management System" data-id="Sistem Manajemen Inventori">Inventory Management System</h5>
+                            <p class="card-text" style="color: var(--text-secondary);" data-en="Real-time inventory tracking and reporting system" data-id="Sistem pelacakan dan pelaporan inventori real-time">Real-time inventory tracking and reporting system</p>
+                            <span class="badge bg-primary">Python</span>
+                            <span class="badge bg-warning text-dark">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" onclick="window.open('#', '_blank')">
+                        <img src="https://via.placeholder.com/400x200/dc2626/ffffff?text=Network+Monitor" class="card-img-top" alt="Project 3">
+                        <div class="card-body">
+                            <h5 class="card-title" data-en="Network Monitoring Dashboard" data-id="Dashboard Monitoring Jaringan">Network Monitoring Dashboard</h5>
+                            <p class="card-text" style="color: var(--text-secondary);" data-en="Real-time network performance monitoring and alerts" data-id="Monitoring kinerja jaringan real-time dan peringatan">Real-time network performance monitoring and alerts</p>
+                            <span class="badge bg-danger">JavaScript</span>
+                            <span class="badge bg-info">WebSocket</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" onclick="window.open('#', '_blank')">
+                        <img src="https://via.placeholder.com/400x200/7c3aed/ffffff?text=CRM+System" class="card-img-top" alt="Project 4">
+                        <div class="card-body">
+                            <h5 class="card-title" data-en="Customer Relationship Management" data-id="Manajemen Hubungan Pelanggan">Customer Relationship Management</h5>
+                            <p class="card-text" style="color: var(--text-secondary);" data-en="Comprehensive CRM solution for business management" data-id="Solusi CRM komprehensif untuk manajemen bisnis">Comprehensive CRM solution for business management</p>
+                            <span class="badge bg-primary">Vue.js</span>
+                            <span class="badge bg-success">Laravel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" onclick="window.open('#', '_blank')">
+                        <img src="https://via.placeholder.com/400x200/ea580c/ffffff?text=Attendance+System" class="card-img-top" alt="Project 5">
+                        <div class="card-body">
+                            <h5 class="card-title" data-en="Smart Attendance System" data-id="Sistem Absensi Pintar">Smart Attendance System</h5>
+                            <p class="card-text" style="color: var(--text-secondary);" data-en="Biometric-based attendance tracking system" data-id="Sistem pelacakan absensi berbasis biometrik">Biometric-based attendance tracking system</p>
+                            <span class="badge bg-warning text-dark">Java</span>
+                            <span class="badge bg-secondary">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" onclick="window.open('#', '_blank')">
+                        <img src="https://via.placeholder.com/400x200/0891b2/ffffff?text=IoT+Dashboard" class="card-img-top" alt="Project 6">
+                        <div class="card-body">
+                            <h5 class="card-title" data-en="IoT Monitoring Dashboard" data-id="Dashboard Monitoring IoT">IoT Monitoring Dashboard</h5>
+                            <p class="card-text" style="color: var(--text-secondary);" data-en="Real-time IoT device monitoring and control" data-id="Monitoring dan kontrol perangkat IoT real-time">Real-time IoT device monitoring and control</p>
+                            <span class="badge bg-info">MQTT</span>
+                            <span class="badge bg-primary">React</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title" data-en="Contact Me" data-id="Hubungi Saya">Contact Me</h2>
+            <div class="row justify-content-center mb-5">
+                <div class="col-md-4 text-center mb-4">
+                    <i class="bi bi-envelope-fill" style="font-size: 3rem; color: var(--primary-color);"></i>
+                    <h5 class="mt-3">Email</h5>
+                    <p style="color: var(--text-secondary);">wahyubudi902@gmail.com</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <i class="bi bi-geo-alt-fill" style="font-size: 3rem; color: var(--primary-color);"></i>
+                    <h5 class="mt-3" data-en="Location" data-id="Lokasi">Location</h5>
+                    <p style="color: var(--text-secondary);">Mojosari, Mojokerto<br>East Java, Indonesia</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="mb-3">
+                        <label for="name" class="form-label" data-en="Name" data-id="Nama">Name</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label" data-en="Message" data-id="Pesan">Message</label>
+                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-submit" data-en="Send Message" data-id="Kirim Pesan">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Wahyu Budi Utomo. <span data-en="All rights reserved." data-id="Semua hak dilindungi.">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="certModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">AWS Solutions Architect</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x400/2563eb/ffffff?text=AWS+Certified+Solutions+Architect" class="img-fluid mb-3 rounded" alt="Certificate">
+                    <p><strong data-en="Date:" data-id="Tanggal:">Date:</strong> January 2023</p>
+                    <p><strong data-en="Organizer:" data-id="Penyelenggara:">Organizer:</strong> Amazon Web Services</p>
+                    <p><strong data-en="Description:" data-id="Deskripsi:">Description:</strong> <span data-en="Validates expertise in designing distributed systems on AWS" data-id="Memvalidasi keahlian dalam merancang sistem terdistribusi di AWS">Validates expertise in designing distributed systems on AWS</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="certModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">CompTIA A+</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x400/059669/ffffff?text=CompTIA+A%2B+Certified" class="img-fluid mb-3 rounded" alt="Certificate">
+                    <p><strong data-en="Date:" data-id="Tanggal:">Date:</strong> March 2022</p>
+                    <p><strong data-en="Organizer:" data-id="Penyelenggara:">Organizer:</strong> CompTIA</p>
+                    <p><strong data-en="Description:" data-id="Deskripsi:">Description:</strong> <span data-en="Validates foundation-level skills in IT support and technical troubleshooting" data-id="Memvalidasi keterampilan tingkat dasar dalam dukungan IT dan pemecahan masalah teknis">Validates foundation-level skills in IT support and technical troubleshooting</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="certModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">CompTIA Network+</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x400/dc2626/ffffff?text=CompTIA+Network%2B" class="img-fluid mb-3 rounded" alt="Certificate">
+                    <p><strong data-en="Date:" data-id="Tanggal:">Date:</strong> June 2022</p>
+                    <p><strong data-en="Organizer:" data-id="Penyelenggara:">Organizer:</strong> CompTIA</p>
+                    <p><strong data-en="Description:" data-id="Deskripsi:">Description:</strong> <span data-en="Validates networking skills including troubleshooting and configuration" data-id="Memvalidasi keterampilan jaringan termasuk pemecahan masalah dan konfigurasi">Validates networking skills including troubleshooting and configuration</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="certModal4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Microsoft Azure Fundamentals</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x400/7c3aed/ffffff?text=Microsoft+Azure+Certified" class="img-fluid mb-3 rounded" alt="Certificate">
+                    <p><strong data-en="Date:" data-id="Tanggal:">Date:</strong> September 2022</p>
+                    <p><strong data-en="Organizer:" data-id="Penyelenggara:">Organizer:</strong> Microsoft</p>
+                    <p><strong data-en="Description:" data-id="Deskripsi:">Description:</strong> <span data-en="Validates foundational knowledge of cloud services and Azure platform" data-id="Memvalidasi pengetahuan dasar tentang layanan cloud dan platform Azure">Validates foundational knowledge of cloud services and Azure platform</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="certModal5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">CCNA Certification</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x400/ea580c/ffffff?text=Cisco+CCNA" class="img-fluid mb-3 rounded" alt="Certificate">
+                    <p><strong data-en="Date:" data-id="Tanggal:">Date:</strong> December 2022</p>
+                    <p><strong data-en="Organizer:" data-id="Penyelenggara:">Organizer:</strong> Cisco</p>
+                    <p><strong data-en="Description:" data-id="Deskripsi:">Description:</strong> <span data-en="Validates skills in network fundamentals, IP connectivity, and security" data-id="Memvalidasi keterampilan dalam dasar-dasar jaringan, konektivitas IP, dan keamanan">Validates skills in network fundamentals, IP connectivity, and security</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="certModal6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Linux Professional Institute</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x400/0891b2/ffffff?text=LPI+Certified" class="img-fluid mb-3 rounded" alt="Certificate">
+                    <p><strong data-en="Date:" data-id="Tanggal:">Date:</strong> April 2023</p>
+                    <p><strong data-en="Organizer:" data-id="Penyelenggara:">Organizer:</strong> Linux Professional Institute</p>
+                    <p><strong data-en="Description:" data-id="Deskripsi:">Description:</strong> <span data-en="Validates Linux system administration and command-line proficiency" data-id="Memvalidasi administrasi sistem Linux dan kemahiran command-line">Validates Linux system administration and command-line proficiency</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentLang = 'en';
+
+        function detectLanguage() {
+            const browserLang = navigator.language || navigator.userLanguage;
+            currentLang = browserLang.toLowerCase().includes('id') ? 'id' : 'en';
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const elements = document.querySelectorAll('[data-en][data-id]');
+            elements.forEach(el => {
+                if (currentLang === 'id') {
+                    el.textContent = el.getAttribute('data-id');
+                } else {
+                    el.textContent = el.getAttribute('data-en');
+                }
+            });
+            document.getElementById('langToggle').textContent = currentLang.toUpperCase();
+        }
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'id' : 'en';
+            updateLanguage();
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        let isDark = false;
+
+        function setTheme(dark) {
+            isDark = dark;
+            if (dark) {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="bi bi-sun-fill"></i>';
+            } else {
+                htmlElement.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<i class="bi bi-moon-fill"></i>';
+            }
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            setTheme(!isDark);
+        });
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            setTheme(true);
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            const successMessage = currentLang === 'en'
+                ? `Thank you ${name}! Your message has been received. I'll get back to you soon.`
+                : `Terima kasih ${name}! Pesan Anda telah diterima. Saya akan segera menghubungi Anda.`;
+
+            alert(successMessage);
+            e.target.reset();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    const navCollapse = document.querySelector('.navbar-collapse');
+                    if (navCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getInstance(navCollapse).hide();
+                    }
+                }
+            });
+        });
+
+        detectLanguage();
+    </script>
+</body>
+</html>
